@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,201 Created - inventory record is added successfully,not tested - API backend not implemented,Not tested yet,Pending  - screenshot required after API implementation
+T02,Missing or empty input,400 Bad Request - required input is missing or empty,not tested - API backend not implemented,Not tested yet,Pending - screenshot required after API implementation
+T03,Constraint violation,400 Bad Request - invalid value is rejected,not tested - API backend not implemented,Not tested yet,Pending - screenshot required after API implementation
