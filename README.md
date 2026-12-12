@@ -17,10 +17,10 @@ The inventory records use these fields:
 3. API Endpoints
 
 Method| Endpoint| Purpose| Expected Response
-GET| "/api/inventory"| Retrieve all inventory records| "200 OK"
-GET| "/api/inventory/{sku}"| Retrieve one record by SKU| "200 OK" or "404 Not Found"
-POST| "/api/inventory"| Add a new inventory record| "201 Created", "400 Bad Request", or "409 Conflict"
-PATCH| "/api/inventory/{sku}"| Partially update an inventory record| "200 OK", "400 Bad Request", or "404 Not Found"
+GET| "/api/inventory"| Retrieve all inventory records| 200 OK
+GET| "/api/inventory/{sku}"| Retrieve one record by SKU| 200 OK or 404 Not Found
+POST| "/api/inventory"| Add a new inventory record| 201 Created, 400 Bad Request, or 409 Conflict
+PATCH| "/api/inventory/{sku}"| Partially update an inventory record| 200 OK, 400 Bad Request, or 404 Not Found
 
 4. Validation Rules and Assumptions
 
@@ -34,39 +34,51 @@ PATCH| "/api/inventory/{sku}"| Partially update an inventory record| "200 OK", "
 
 5. Validation Tests
 
-The validation template contains these test cases:
+Three simulated Python validation tests were performed:
 
-- T01 — Normal input: Expected result is "201 Created".
-- T02 — Missing or empty input: Expected result is "400 Bad Request".
-- T03 — Constraint violation: Expected result is "400 Bad Request".
+- T01 — Normal input: valid input accepted. Expected API response: 201 Created.
+- T02 — Missing or empty input: empty SKU rejected. Expected API response: 400 Bad Request.
+- T03 — Constraint violation: negative quantity (-5) rejected. Expected API response: 400 Bad Request.
 
-The observed results, pass/fail status, and evidence are marked as pending because the API has not yet been tested.
+All three simulated validation checks passed. These were Python validation simulations, not actual HTTP API tests. The API response codes above are expected responses only.
 
 6. Files
 
-- "practice-data.csv" — original practice data
-- "practice-data-working.csv" — working copy of the practice data
-- "data-dictionary.csv" — description of the data fields
-- "validation-template.csv" — validation test record
-- "API-Contract" — proposed API endpoint specification
-- "mock-input.json"  - sample JSON request input
+- "practice-data.csv" — original practice data, preserved unchanged.
+- "practice-data-working.csv" — separate working copy of the practice data.
+- "data-dictionary.csv" — description of the data fields.
+- "validation-template.csv" — validation test records and simulated results.
+- "API-Contract.docx" — proposed API endpoint specification.
+- "mock-input.json" — sample JSON request input.
+- T01, T02 and T03 screenshots — evidence of simulated validation results.
 
 7. Tools
 
-Microsoft Excel was used to view the CSV files and complete the validation template. Microsoft Word was used to prepare the API contract. Notepad is being used to prepare this README.
+- Visual Studio Code
+- Python 3.14.7
+- GitHub
+- Microsoft Excel and Microsoft Word for working with project documents, where applicable.
 
 8. Limitations
 
-The API is currently documented as a proposal. It has not yet been implemented or tested. No successful API responses or test evidence are claimed.
+The API is currently documented as a proposal and has not been implemented. The three validation tests were simulated using Python. No live HTTP requests or actual API responses have been tested. The screenshots demonstrate simulated validation results only.
 
 9. Next Steps
 
-Implement the endpoints, run the three validation tests, record the actual observed results, update pass/fail status, and attach screenshots as evidence.
+- Implement the proposed API endpoints.
+- Run actual HTTP API tests.
+- Record actual observed responses.
+- Update the validation results based on API testing.
+- Attach evidence of actual API requests and responses.
 
-## 10. Original-to-Output Workflow
-1. Opened the original practice-data.csv file and reviewed its fields.
-2. Checked data-dictionary.csv to understand the fields.
-3. Saved a separate working copy named practice-data-working.csv.
+10. Original-to-Output Workflow
+
+1. Opened the original "practice-data.csv" file and reviewed its fields.
+2. Checked "data-dictionary.csv" to understand the fields.
+3. Saved a separate working copy named "practice-data-working.csv".
 4. Used the practice data to prepare the proposed API endpoints in the API Contract.
-5. Entered three planned validation cases in validation-template.csv.
-6. API testing and evidence collection are still pending.
+5. Entered three validation cases in "validation-template.csv".
+6. Ran three simulated Python validation tests.
+7. Recorded the simulated results in the validation template.
+8. Captured and uploaded the three simulated test evidence screenshots to GitHub.
+9. Preserved the original practice data unchanged.
