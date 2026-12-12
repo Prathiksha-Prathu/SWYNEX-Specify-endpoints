@@ -71,9 +71,9 @@ The API is currently documented as a proposal and has not been implemented. The 
 - Update the validation results based on API testing.
 - Attach evidence of actual API requests and responses.
 
-10. Original-to-Output Workflow
+## 10. Original-to-Output Workflow
 
-1\. Opened the original "practice-data.csv" file and reviewed its fields.
+1. Opened the original "practice-data.csv" file and reviewed its fields.
 2. Checked "data-dictionary.csv" to understand the fields.
 3. Saved a separate working copy named "practice-data-working.csv".
 4. Used the practice data to prepare the proposed API endpoints in the API Contract.
